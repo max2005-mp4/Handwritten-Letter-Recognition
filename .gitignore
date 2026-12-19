@@ -219,8 +219,9 @@ marimo/_static/
 marimo/_lsp/
 
 
-# Dataset and trained weights
-data/*.npz
+# Dataset
+data/*dataset*.npz
+data/*test*.npz
 
 # Python virtual environment
 .venv/
