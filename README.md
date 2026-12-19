@@ -79,6 +79,7 @@ The `predict.py` script allows the user to:
 ```text
 Handwritten-Letter-Recognition-/
 │
+├── dataset.py
 ├── neural_network.py
 ├── train.py
 ├── predict.py
