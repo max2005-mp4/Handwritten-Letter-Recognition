@@ -1,6 +1,3 @@
-# Handwritten-Letter-Recognition-
-MLP for lowercase handwritten letter recognition
-
 # Handwritten Letter Recognition
 
 A handwritten lowercase letter recognition project based on a Multilayer Perceptron (MLP) implemented from scratch using Python and NumPy.
@@ -9,7 +6,7 @@ A handwritten lowercase letter recognition project based on a Multilayer Percept
 
 The goal of this project is to classify handwritten lowercase letters from images using a neural network.
 
-The MLP is implemented without using deep learning frameworks such as PyTorch or TensorFlow. Forward propagation, backpropagation, gradient computation and weight updates are all implemented using NumPy.
+The MLP is implemented from scratch, without using deep learning frameworks such as PyTorch or TensorFlow. Forward propagation, backpropagation, gradient computation and weight updates are all implemented using NumPy.
 
 ## Model Architecture
 
@@ -33,14 +30,44 @@ The project uses the **EMNIST Lowercase** dataset, containing handwritten lowerc
 
 Images are represented as 28 × 28 grayscale images and normalized before being fed into the network.
 
-The dataset files are not included in this repository. The following prepared files are expected in the `data/` directory:
+The dataset files are not included in this repository. The following prepared files are required:
 
-- `dataset_prepared.npz`: training and validation data.
-- `emnist_lowercase_test_final.npz`: test data.
+- `data/dataset_prepared.npz`: training and validation data.
+- `data/emnist_lowercase_test_final.npz`: test data.
+
+These files must be obtained and prepared separately before running the training or evaluation scripts.
+
+## Pre-trained Weights
+
+The repository includes the trained model weights:
+
+- `data/updated_weights.npz`
+
+These weights allow the model to be loaded without training it from scratch.
+
+The training script can also initialize a new model or continue training from previously saved weights.
 
 ## Results
 
 The model achieved approximately **92% validation accuracy** during training.
+
+The following plots show the training process and model performance.
+
+### Training Loss
+
+![Training Loss](images/training_loss.png)
+
+### Training Accuracy
+
+![Training Accuracy](images/training_accuracy.png)
+
+### Normalized Confusion Matrix
+
+![Confusion Matrix](images/confusion_matrix.png)
+
+### Example Prediction
+
+![Example Prediction](images/letter_prediction.png)
 
 The `predict.py` script allows the user to:
 - Evaluate model accuracy on the test set.
@@ -50,15 +77,23 @@ The `predict.py` script allows the user to:
 ## Project Structure
 
 ```text
-Handwritten-Letter-Recognition/
+Handwritten-Letter-Recognition-/
 │
 ├── neural_network.py
 ├── train.py
 ├── predict.py
 ├── requirements.txt
 ├── README.md
+├── .gitignore
+│
+├── images/
+│   ├── training_loss.png
+│   ├── training_accuracy.png
+│   ├── confusion_matrix.png
+│   └── letter_prediction.png
+│
 └── data/
-    └── (dataset files and trained weights)
+    └── updated_weights.npz
 ```
 
 ## Installation
@@ -66,8 +101,8 @@ Handwritten-Letter-Recognition/
 Clone the repository:
 
 ```bash
-git clone https://github.com/max2005-mp4/Handwritten-Letter-Recognition.git
-cd Handwritten-Letter-Recognition
+git clone https://github.com/max2005-mp4/Handwritten-Letter-Recognition-.git
+cd Handwritten-Letter-Recognition-
 ```
 
 Install the required dependencies:
@@ -92,7 +127,7 @@ The script trains the network and saves the weights whenever a new best validati
 
 ### Prediction and Evaluation
 
-After training, run:
+Run:
 
 ```bash
 python predict.py
