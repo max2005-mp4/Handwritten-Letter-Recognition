@@ -38,13 +38,19 @@ while True:
         a=np.random.randint(0,Y_test.shape[1])
         prediction=nn.neural_network(X_test[:,a:a+1], W_list,b_list)[0]
         index_max=np.argmax(prediction)
-        if index_max==labels[a]:
-            phrase="Letter correctly identified"
+        alphabet = "abcdefghijklmnopqrstuvwxyz"
+        true_label = alphabet[labels[a]]
+        predicted_label = alphabet[index_max]
+
+        if index_max == labels[a]:
+            phrase = "Correct prediction"
         else:
-            phrase="Letter incorrectly identified"
+            phrase = "Incorrect prediction"
+
         plt.figure()
         plt.imshow(images[a], cmap="gray")
-        plt.title(f"Index: {a} - Label: {labels[a]} - Prediction: {index_max}\n{phrase}")
+        plt.title(f"True label: {true_label} - Predicted: {predicted_label}\n{phrase}")
+        plt.axis("off")
         plt.show()
 
     elif choice==3:
