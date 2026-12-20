@@ -6,7 +6,7 @@ A handwritten lowercase letter recognition project based on a Multilayer Percept
 
 The goal of this project is to classify handwritten lowercase letters from images using a neural network.
 
-The MLP is implemented from scratch, without using deep learning frameworks such as PyTorch or TensorFlow. Forward propagation, backpropagation, gradient computation and weight updates are all implemented using NumPy.
+The MLP is implemented without using deep learning frameworks such as PyTorch or TensorFlow. Forward propagation, backpropagation, gradient computation and weight updates are all implemented using NumPy.
 
 ## Model Architecture
 
@@ -26,32 +26,40 @@ The model is trained using:
 
 ## Dataset
 
-The project uses the **EMNIST Lowercase** dataset, containing handwritten lowercase letters from a to z.
+The project uses the **EMNIST ByClass** dataset, from which only lowercase letters (a–z) are selected.
 
-Images are represented as 28 × 28 grayscale images and normalized before being fed into the network.
+The original dataset is not included in this repository. It is automatically downloaded and processed by `dataset.py`.
 
-The dataset files are not included in this repository. The following prepared files are required:
+The script:
+- Downloads the original EMNIST ByClass training and test sets.
+- Extracts lowercase letters.
+- Corrects image orientation.
+- Normalizes the images and converts labels to one-hot encoding.
+- Splits the training data into training and validation sets (90/10).
 
-- `data/dataset_prepared.npz`: training and validation data.
-- `data/emnist_lowercase_test_final.npz`: test data.
+After running the script, the following files are generated in the `data/` directory:
 
-These files must be obtained and prepared separately before running the training or evaluation scripts.
+- `emnist_lowercase_train.npz`: filtered training images and labels.
+- `emnist_lowercase_test.npz`: filtered test images and labels.
+- `dataset_prepared.npz`: prepared training and validation data.
+- `emnist_lowercase_test_final.npz`: prepared test data.
 
 ## Pre-trained Weights
 
-The repository includes the trained model weights:
+Pre-trained model weights are provided in:
 
-- `data/updated_weights.npz`
+`data/updated_weights.npz`
 
-These weights allow the model to be loaded without training it from scratch.
-
-The training script can also initialize a new model or continue training from previously saved weights.
+These weights allow the model to be evaluated without training it from scratch, provided that the test dataset has been prepared.
 
 ## Results
 
 The model achieved approximately **92% validation accuracy** during training.
 
-The following plots show the training process and model performance.
+The `predict.py` script allows the user to:
+- Evaluate model accuracy on the test set.
+- Display predictions for randomly selected test images.
+- Visualize the normalized confusion matrix.
 
 ### Training Loss
 
@@ -67,20 +75,15 @@ The following plots show the training process and model performance.
 
 ### Example Prediction
 
-![Example Prediction](images/letter_prediction.png)
-
-The `predict.py` script allows the user to:
-- Evaluate model accuracy on the test set.
-- Display predictions for randomly selected test images.
-- Visualize the normalized confusion matrix.
+![Letter Prediction](images/letter_prediction.png)
 
 ## Project Structure
 
 ```text
-Handwritten-Letter-Recognition-/
+Handwritten-Letter-Recognition/
 │
-├── dataset.py
 ├── neural_network.py
+├── dataset.py
 ├── train.py
 ├── predict.py
 ├── requirements.txt
@@ -102,8 +105,8 @@ Handwritten-Letter-Recognition-/
 Clone the repository:
 
 ```bash
-git clone https://github.com/max2005-mp4/Handwritten-Letter-Recognition-.git
-cd Handwritten-Letter-Recognition-
+git clone https://github.com/max2005-mp4/Handwritten-Letter-Recognition.git
+cd Handwritten-Letter-Recognition
 ```
 
 Install the required dependencies:
@@ -112,11 +115,19 @@ Install the required dependencies:
 pip install -r requirements.txt
 ```
 
-Make sure the required dataset files are available in the `data/` directory.
-
 ## Usage
 
-### Training
+### 1. Dataset Preparation
+
+Run:
+
+```bash
+python dataset.py
+```
+
+The script automatically downloads the original EMNIST dataset and generates the required files in the `data/` directory.
+
+### 2. Training
 
 Run:
 
@@ -124,9 +135,9 @@ Run:
 python train.py
 ```
 
-The script trains the network and saves the weights whenever a new best validation accuracy is achieved.
+The script allows you to load the provided pre-trained weights or initialize a new model. During training, the weights are saved whenever a new best validation accuracy is achieved.
 
-### Prediction and Evaluation
+### 3. Prediction and Evaluation
 
 Run:
 
@@ -142,9 +153,11 @@ The interactive menu allows you to evaluate the model, inspect individual predic
 - NumPy
 - Matplotlib
 - Scikit-learn
+- PyTorch
+- Torchvision
 
 ## License
 
 The project's original source code is released under the MIT License.
 
-The EMNIST dataset is subject to its own licensing terms. Please refer to the original dataset terms before downloading, modifying or redistributing it.
+The EMNIST dataset is subject to its own licensing terms. The dataset files are not included in this repository. Users should refer to the original dataset terms before downloading, using or redistributing the data.
